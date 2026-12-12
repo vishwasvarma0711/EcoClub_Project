@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Club Membership Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>🌿 Eco Club</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="register.html">Join Us</a></li>
+        <li><a href="ajax.html">AJAX</a></li>
+    </ul>
+</nav>
+
+<section class="registration-section">
+
+    <div class="registration-card">
+
+        <h1>🌱 Join Our Eco Club</h1>
+        <p>Become a part of the movement towards a greener tomorrow!</p>
+
+        <form id="membershipForm" action="form.php" method="POST">
+
+            <label>Full Name</label>
+            <input type="text" name="fullname" placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="Enter your phone number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <label>College Name</label>
+            <input type="text" name="college" placeholder="Enter your college name" required>
+
+            <label>Department</label>
+            <select name="department" required>
+                <option value="">Select Department</option>
+                <option>Computer Science Engineering</option>
+                <option>Information Science</option>
+                <option>Electronics and Communication</option>
+                <option>Mechanical Engineering</option>
+                <option>Civil Engineering</option>
+                <option>Other</option>
+            </select>
+
+            <label>Semester</label>
+            <select name="semester" required>
+                <option value="">Select Semester</option>
+                <option>1st Semester</option>
+                <option>2nd Semester</option>
+                <option>3rd Semester</option>
+                <option>4th Semester</option>
+                <option>5th Semester</option>
+                <option>6th Semester</option>
+                <option>7th Semester</option>
+                <option>8th Semester</option>
+            </select>
+
+            <label>Why do you want to join Eco Club?</label>
+            <textarea name="reason" rows="4"
+                placeholder="Tell us about your interest in the environment..."
+                required></textarea>
+
+            <label class="checkbox-label">
+                <input type="checkbox" name="agreement" value="Yes" required>
+                I agree to participate in Eco Club activities.
+            </label>
+
+            <button type="submit">Submit Application 🌿</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Eco Club | Protect Nature, Protect Future 🌍</p>
+</footer>
+
+</body>
+</html>
