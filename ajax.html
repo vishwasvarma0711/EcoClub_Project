@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco Club - AJAX Programs</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- jQuery Library -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        .ajax-section {
+            padding: 45px 20px;
+            background: #f4f0e5;
+        }
+
+        .ajax-container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .ajax-card {
+            background: #fffdf6;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 15px;
+            border: 1px solid #e5dfcc;
+            box-shadow: 0 5px 18px #414b2b15;
+        }
+
+        .ajax-card h2 {
+            color: #414b2b;
+        }
+
+        .ajax-card button {
+            background: #59623b;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .ajax-card button:hover {
+            background: #414b2b;
+        }
+
+        .ajax-output {
+            background: #eee9d8;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            min-height: 25px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>🌿 Eco Club</h2>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="register.html">Join Us</a></li>
+        <li><a href="ajax.html">AJAX</a></li>
+    </ul>
+</nav>
+
+<section class="ajax-section">
+<div class="ajax-container">
+
+    <h1 style="text-align:center; color:#414b2b;">
+        🌍 Eco Club AJAX Demonstrations
+    </h1>
+
+    <p style="text-align:center;">
+        Learn how AJAX loads text and JSON data without refreshing the page.
+    </p>
+
+    <!-- 1. AJAX WITHOUT JQUERY -->
+    <div class="ajax-card">
+        <h2>1. AJAX Without jQuery</h2>
+        <p>Load text content from data.txt using XMLHttpRequest.</p>
+
+        <button onclick="loadTextWithoutJQuery()">Load Text</button>
+
+        <div id="output1" class="ajax-output">
+            Text content will appear here.
+        </div>
+    </div>
+
+    <!-- 2. AJAX WITH JQUERY -->
+    <div class="ajax-card">
+        <h2>2. AJAX With jQuery</h2>
+        <p>Load text content from data.txt using the jQuery AJAX method.</p>
+
+        <button onclick="loadTextWithJQuery()">Load Text</button>
+
+        <div id="output2" class="ajax-output">
+            Text content will appear here.
+        </div>
+    </div>
+
+    <!-- 3. GETJSON -->
+    <div class="ajax-card">
+        <h2>3. jQuery getJSON() Method</h2>
+        <p>Retrieve Eco Club information from data.json.</p>
+
+        <button onclick="loadJSON()">Load JSON Data</button>
+
+        <div id="output3" class="ajax-output">
+            JSON information will appear here.
+        </div>
+    </div>
+
+    <!-- 4. PARSEJSON -->
+    <div class="ajax-card">
+        <h2>4. jQuery parseJSON() Method</h2>
+        <p>Convert a JSON string into a JavaScript object and display its values.</p>
+
+        <button onclick="parseJSONData()">Parse JSON</button>
+
+        <div id="output4" class="ajax-output">
+            Parsed JSON values will appear here.
+        </div>
+    </div>
+
+</div>
+</section>
+
+<footer>
+    <p>© 2026 Eco Club | Protect Nature, Protect Future 🌍</p>
+</footer>
+
+<script>
+
+// 1. AJAX WITHOUT JQUERY
+function loadTextWithoutJQuery() {
+    let xhr = new XMLHttpRequest();
+
+    xhr.open("GET", "data.txt", true);
+
+    xhr.onload = function () {
+        if (xhr.status === 200) {
+            document.getElementById("output1").textContent = xhr.responseText;
+        } else {
+            document.getElementById("output1").textContent =
+                "Unable to load data.txt";
+        }
+    };
+
+    xhr.onerror = function () {
+        document.getElementById("output1").textContent =
+            "Network error occurred.";
+    };
+
+    xhr.send();
+}
+
+
+// 2. AJAX WITH JQUERY
+function loadTextWithJQuery() {
+    $.ajax({
+        url: "data.txt",
+        method: "GET",
+        dataType: "text",
+
+        success: function (data) {
+            $("#output2").text(data);
+        },
+
+        error: function () {
+            $("#output2").text("Unable to load text file.");
+        }
+    });
+}
+
+
+// 3. JQUERY getJSON()
+function loadJSON() {
+    $.getJSON("data.json", function (data) {
+        let result = "<strong>Club Name:</strong> " + data.clubName;
+        result += "<br><strong>College:</strong> " + data.college;
+        result += "<br><strong>Department:</strong> " + data.department;
+        result += "<br><strong>Activities:</strong><ul>";
+
+        data.activities.forEach(function (activity) {
+            result += "<li>" + activity + "</li>";
+        });
+
+        result += "</ul><strong>Message:</strong> " + data.message;
+
+        $("#output3").html(result);
+    }).fail(function () {
+        $("#output3").text("Unable to load JSON file.");
+    });
+}
+
+
+// 4. JQUERY parseJSON()
+function parseJSONData() {
+
+    let jsonString = '{"name":"Eco Club","members":50,"location":"Bengaluru","purpose":"Environmental Protection"}';
+
+    let data = $.parseJSON(jsonString);
+
+    let result = "<strong>Name:</strong> " + data.name;
+    result += "<br><strong>Members:</strong> " + data.members;
+    result += "<br><strong>Location:</strong> " + data.location;
+    result += "<br><strong>Purpose:</strong> " + data.purpose;
+
+    $("#output4").html(result);
+}
+
+</script>
+
+</body>
+</html>
